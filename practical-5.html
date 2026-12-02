@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        label {
+            display: inline-block;
+            width: 110px;
+            margin-bottom: 30px;
+            font-size: 20px;
+        }
+
+        input {
+            width: 270px;
+            padding: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 8px 14px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Registration</h1>
+
+    <form onsubmit="return validateForm()">
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name">
+        <br>
+
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email">
+        <br>
+
+        <label for="mobile">Mobile:</label>
+        <input type="text" id="mobile" name="mobile" maxlength="10">
+        <br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password">
+        <br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var mobile = document.getElementById("mobile").value.trim();
+            var password = document.getElementById("password").value;
+            var message = document.getElementById("message");
+
+            // Name validation: letters and spaces only
+            var namePattern = /^[A-Za-z ]+$/;
+
+            if (name === "" || !namePattern.test(name)) {
+                alert("Enter a valid name using letters only.");
+                return false;
+            }
+
+            // Email validation
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(email)) {
+                alert("Enter a valid email address.");
+                return false;
+            }
+
+            // Mobile validation: exactly 10 digits
+            var mobilePattern = /^[0-9]{10}$/;
+
+            if (!mobilePattern.test(mobile)) {
+                alert("Enter a valid 10-digit mobile number.");
+                return false;
+            }
+
+            // Password validation
+            var passwordPattern =
+                /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}$/;
+
+            if (!passwordPattern.test(password)) {
+                alert("Password must have at least 8 characters, an uppercase letter, a lowercase letter, a number and a special character.");
+                return false;
+            }
+
+            message.style.color = "green";
+            message.textContent = "Registration successful!";
+
+            return false;
+        }
+    </script>
+
+</body>
+</html>

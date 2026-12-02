@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGM College - CSE Department</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #222;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #222;
+            padding: 15px;
+            text-align: right;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: orange;
+        }
+
+        /* Main Content */
+        .container {
+            width: 90%;
+            margin: 20px auto;
+        }
+
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px #ccc;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: normal;
+        }
+
+        /* Faculty Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+        }
+
+        th, td {
+            border: 1px solid #555;
+            padding: 10px;
+            text-align: left;
+        }
+
+        /* Quick Links */
+        .quick-links a {
+            display: block;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        /* Registration Form */
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            max-width: 350px;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- About Department -->
+        <section class="section" id="about">
+            <h2>About Department</h2>
+            <p>
+                Our department provides quality education in computer
+                science and engineering.
+            </p>
+
+            <h3>Courses</h3>
+            <ul>
+                <li>CSE</li>
+                <li>AI</li>
+                <li>Data Science</li>
+                <li>IoT</li>
+                <li>Electrical</li>
+                <li>Mechanical</li>
+            </ul>
+        </section>
+
+        <!-- Faculty -->
+        <section class="section" id="faculty">
+            <h2>Faculty</h2>
+
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Subject</th>
+                </tr>
+                <tr>
+                    <td>Mr. ABC</td>
+                    <td>Programming</td>
+                </tr>
+                <tr>
+                    <td>Mrs. XYZ</td>
+                    <td>Data Structures</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Department of CSE -->
+        <section class="section" id="home">
+            <h2>Department of CSE</h2>
+            <p>
+                The CSE department focuses on programming,
+                web development and computer technologies.
+            </p>
+        </section>
+
+        <!-- Quick Links -->
+        <section class="section quick-links" id="process">
+            <h2>Quick Links</h2>
+            <a href="#about">About Department</a>
+            <a href="#faculty">Faculty Details</a>
+            <a href="#registration">Student Registration</a>
+        </section>
+
+        <!-- Student Registration -->
+        <section class="section" id="registration">
+            <h2>Student Registration</h2>
+
+            <form onsubmit="registerStudent(event)">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+
+                <label for="branch">Branch:</label>
+                <select id="branch" required>
+                    <option value="">Select Branch</option>
+                    <option>CSE</option>
+                    <option>AI</option>
+                    <option>Data Science</option>
+                    <option>IoT</option>
+                </select>
+
+                <button type="submit">Register</button>
+            </form>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>MGM College, Nanded</p>
+        <p>Contact: 1234567890</p>
+    </footer>
+
+    <script>
+        function registerStudent(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+
+            alert("Registration successful! Welcome " + name);
+        }
+    </script>
+
+</body>
+</html>
